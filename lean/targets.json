@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-223934-ECEE-OddLengthsForIntegralMeansOfEveryThirdFibonacciCube",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Are there infinitely many odd positive integers $n>1$ such that\n$$\nn\\mid\\sum_{i=1}^{n}F_{3i}^{3}\\,?\n$$",
+          "title": "Do cubes of every third Fibonacci number have integral means at infinitely many odd lengths?",
+          "value": "The question asks whether the integral arithmetic means of these cubes occur at arbitrarily large odd lengths. The paper proves infinitude at even lengths and records examples at odd lengths."
+        },
+        "zh": {
+          "statement": "是否存在无穷多个大于一的奇正整数 $n$，使得\n$$\nn\\mid\\sum_{i=1}^{n}F_{3i}^{3}\\,?\n$$",
+          "title": "三倍下标斐波那契数的立方平均值能否在无穷多个奇数长度上为整数？",
+          "value": "本题追问这列立方数的前缀算术平均值能否在任意大的奇数长度上为整数。论文证明满足条件的偶数长度有无穷多个，并列出了若干奇数长度的实例。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Sagar Mandal",
+          "Mohan"
+        ],
+        "locator": "Introduction, page four, Remark One dot Thirteen, the first of the three individual sums",
+        "path": "README.md",
+        "prior_credit": "Sagar Mandal and Mohan posed the question in their remark and gave five odd lengths for the first sum.",
+        "revision": "89a9f37bc5e45d1d76d87d7346914e44ba80e0d5",
+        "sha256": "0e6c8e6455674b2a89d257069dd6d207dc431aefc35b55ec161bfe9a526ec7b0"
+      },
+      "state": "preparing",
+      "target_digest": "22ea5ca432193c4044f0b42527a7f4f18f3df3a29a298dd41ffcf327da3e81f4"
+    }
+  }
 }
