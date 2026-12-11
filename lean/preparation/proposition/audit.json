@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The lower bound excludes both zero and one, and the parity predicate excludes two. The first length allowed by both tests is three.",
+      "clause": "odd-length-infinitude",
+      "conclusion": "The proposition asserts that arbitrarily large odd lengths greater than one satisfy the divisibility property.",
+      "definitions": "Odd is the natural parity predicate, and Set.Infinite expresses an infinite collection of distinct natural lengths.",
+      "dependencies": "The quantifier in the source is represented directly by Mathlib set infinitude over a natural-number predicate.",
+      "hypotheses": "The conjunction places the strict bound and odd parity on every length that belongs to the set under consideration.",
+      "nonvacuity": "The first sum is divisible by thirty-nine at length thirty-nine, providing a witness in the domain described by the remark.",
+      "quantifiers": "Infinitude applies to the set of eligible lengths, with one natural number as the set parameter and a separate finite index for each sum.",
+      "scope_and_credit": "Mandal and Mohan ask about odd lengths for the individual sums in Remark One dot Thirteen. This clause uses the first sum.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The initial values apply at indices zero and one. The first recurrence instance gives one at index two and the first summand uses index three.",
+      "clause": "fibonacci-definition",
+      "conclusion": "Using the same initial values and recurrence selects the paper’s Fibonacci term at every tripled index in the sum.",
+      "definitions": "Nat.fib follows the paper’s zero and one initial values and its rule that each next term is the sum of the preceding two.",
+      "dependencies": "Nat.fib is supplied by Mathlib. The original definition on page one fixes the indexing and identifies the same sequence.",
+      "hypotheses": "The use of natural indexing accommodates the recurrence for every nonnegative index and all the positive indices in the cube sum.",
+      "nonvacuity": "The resulting value at index three is two, giving eight as the first cubed term for every eligible length.",
+      "quantifiers": "The recurrence applies at every nonnegative Fibonacci index, and the Fibonacci lookup is performed once per index in each finite sum.",
+      "scope_and_credit": "The zero-based Fibonacci definition is taken from Mandal and Mohan’s introduction and is shared by all three sums.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the first index the summand is the cube of the third Fibonacci number. At the last index it is the cube at three times the length.",
+      "clause": "indexed-cube-sum",
+      "conclusion": "The resulting natural sum is the first cube sum of Theorem One dot Twelve and is the operand tested for divisibility in the remark.",
+      "definitions": "The summand triples its index before the Fibonacci lookup, then raises the individual term to the third power.",
+      "dependencies": "Finset.Icc on the naturals provides the inclusive interval. Finset.sum aggregates the individual natural cubes over that interval.",
+      "hypotheses": "An eligible length is odd and exceeds one, so the inclusive interval contributes exactly as many terms as the length specifies.",
+      "nonvacuity": "For length three the formula yields eight plus five hundred twelve plus thirty-nine thousand three hundred four, with remainder two upon division by three.",
+      "quantifiers": "For each length in the target set, the summation variable runs over every natural index from one through that length inclusive.",
+      "scope_and_credit": "The endpoints select the first residue class of indices in the authors’ list of cube sums, the class of multiples of three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The length bound removes division by zero and the trivial length-one case. Even lengths belong to the theorem that precedes the remark.",
+      "clause": "length-divides-sum",
+      "conclusion": "The target puts the length on the divisor side and the whole finite sum on the dividend side, matching the direction of the remark.",
+      "definitions": "Natural divisibility says that the sum is an integer multiple of the length. With positive length this is equivalent to an integral arithmetic mean.",
+      "dependencies": "Mathlib’s natural divisibility predicate is applied to the computed natural sum. The source’s integral mean uses the same positive length.",
+      "hypotheses": "The divisor is strictly greater than one, and the inclusive sum consists of positive Fibonacci cubes, so its arithmetic mean is positive.",
+      "nonvacuity": "The five author-supplied positive odd examples witness individual divisibility instances. The quantifier asks for infinitely many such instances.",
+      "quantifiers": "The length divides its own sum in the predicate for each set member. Infinitude applies to the set of members satisfying that predicate.",
+      "scope_and_credit": "The question and its five examples are credited to Mandal and Mohan. The even family is their adjacent theorem on the same cube sum.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "8ef392742a040a52c05192f9321eb940746758b3a7eaeb94590c5292069b90ed",
+  "repository": "lean4human/L4H-20261211-223934-ECEE-OddLengthsForIntegralMeansOfEveryThirdFibonacciCube",
+  "reviewer_operation": "site-review-I7tytTtmlbJKNLLoOfgb1RPBwtlRzytupQ6uCaDw7ms",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Remark One dot Thirteen on page four explicitly concerns the individual sums in Theorem One dot Twelve. The first displayed sum fixes both inclusive bounds, the tripled Fibonacci index and the cube. The remark provides five examples, imposes odd positive lengths greater than one and asks if there are infinitely many. Page one fixes both initial values and the recurrence. The four audited clauses account for the complete first-sum question, from the Fibonacci sequence and its indexing to the divisibility direction and the infinite collection of eligible lengths.",
+  "source_digest": "0e6c8e6455674b2a89d257069dd6d207dc431aefc35b55ec161bfe9a526ec7b0",
+  "target_id": "proposition"
+}

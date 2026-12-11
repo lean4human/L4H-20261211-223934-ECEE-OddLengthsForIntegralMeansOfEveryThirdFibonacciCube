@@ -1,0 +1,94 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Are there infinitely many odd positive integers $n>1$ such that",
+      "id": "odd-length-infinitude",
+      "lean_fragment": "Set.Infinite {n : ℕ | 1 < n ∧ Odd n ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$F_0=0$, $F_1=1$, and $F_{j+2}=F_{j+1}+F_j$ for every integer $j\\geq 0$.",
+      "id": "fibonacci-definition",
+      "lean_fragment": "Finset.sum (Finset.Icc 1 n) (fun i => Nat.fib (3 * i) ^ 3)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The sum starts at $F_3^3$ and ends at $F_{3n}^3$.",
+      "id": "indexed-cube-sum",
+      "lean_fragment": "Finset.sum (Finset.Icc 1 n) (fun i => Nat.fib (3 * i) ^ 3)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nn\\mid\\sum_{i=1}^{n}F_{3i}^{3}\\,?\n$$",
+      "id": "length-divides-sum",
+      "lean_fragment": "n ∣ Finset.sum (Finset.Icc 1 n) (fun i => Nat.fib (3 * i) ^ 3)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-89a9f37bc5e45d1d76d87d7346914e44ba80e0d5",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target expresses infinitude for the first of the three sums, using the natural Fibonacci sequence and divisibility of each sum of cubes by its positive length.",
+      "credit": "Sagar Mandal and Mohan posed the question and gave the five odd examples for the first sum in Remark One dot Thirteen of the first version of their paper.",
+      "motivation": "The paper proves there are infinitely many even lengths with integral means and lists five odd examples for the cubes at indices divisible by three. The question asks whether such odd lengths occur arbitrarily far out.",
+      "statement": "Are there infinitely many odd positive integers $n>1$ such that\n$$\nn\\mid\\sum_{i=1}^{n}F_{3i}^{3}\\,?\n$$",
+      "title": "Do cubes of every third Fibonacci number have integral means at infinitely many odd lengths?"
+    },
+    "zh": {
+      "contribution": "形式化取原文三个和式中的第一个，用自然数斐波那契数列与长度对立方和的整除关系，表述满足条件的奇数长度有无穷多个。",
+      "credit": "Sagar Mandal 与 Mohan 在其论文第一版的评注一点十三中提出这个问题，并给出第一个和式的五个奇数长度实例。",
+      "motivation": "论文证明有无穷多个偶数长度使算术平均值为整数，并为三倍下标斐波那契数的立方和列出五个奇数长度。本题追问这样的奇数长度能否任意大。",
+      "statement": "是否存在无穷多个大于一的奇正整数 $n$，使得\n$$\nn\\mid\\sum_{i=1}^{n}F_{3i}^{3}\\,?\n$$",
+      "title": "三倍下标斐波那契数的立方平均值能否在无穷多个奇数长度上为整数？"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-223934-ECEE-OddLengthsForIntegralMeansOfEveryThirdFibonacciCube",
+  "review_scope": {
+    "boundary_cases": "The strict inequality discards zero and the trivial length one. The first eligible odd length is three, and the summation always includes its final index.",
+    "correspondence": {
+      "conclusion": "The set of odd lengths greater than one that divide the corresponding sum is infinite. The positive length is the divisor and the cube sum is the dividend.",
+      "correspondence": "The natural Fibonacci function supplies the paper sequence, the interval provides both inclusive endpoints, and the infinite-set predicate expresses the question in the affirmative direction.",
+      "definitions": "Page one fixes the Fibonacci initial values and recurrence. The first sum on page four enumerates the cubes at indices that are three times each index from one to the length.",
+      "hypotheses": "The length ranges over natural numbers strictly greater than one and of odd parity. The initial recurrence applies at every nonnegative index.",
+      "reviewer": "site-review-I7tytTtmlbJKNLLoOfgb1RPBwtlRzytupQ6uCaDw7ms",
+      "scope": "The first sum is one of the individual questions in the remark. The second and third sums have their own residue classes and recorded odd examples.",
+      "source_statement": "Page four of the first version pairs Theorem One dot Twelve, item one, with the first individual sum in Remark One dot Thirteen and asks about infinitely many odd positive lengths greater than one."
+    },
+    "dependencies": "The target imports Mathlib for the Fibonacci function, parity, the finite interval and sum, divisibility, and infinitude of a set.",
+    "domains": "The length and both kinds of indices are natural numbers. Each Fibonacci term and its cube are natural numbers, and the sum uses natural divisibility.",
+    "nonvacuity": "The paper lists the length thirty-nine among five odd witnesses for the first divisibility predicate. The infinite-set assertion asks for an unbounded supply of such lengths.",
+    "preparer": "site-publication-89a9f37bc5e45d1d76d87d7346914e44ba80e0d5",
+    "reviewer": "site-review-I7tytTtmlbJKNLLoOfgb1RPBwtlRzytupQ6uCaDw7ms",
+    "source_sha256": "0e6c8e6455674b2a89d257069dd6d207dc431aefc35b55ec161bfe9a526ec7b0",
+    "target_digest": "22ea5ca432193c4044f0b42527a7f4f18f3df3a29a298dd41ffcf327da3e81f4"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Sagar Mandal",
+      "Mohan"
+    ],
+    "locator": "Introduction, page four, Remark One dot Thirteen, the first of the three individual sums",
+    "path": "README.md",
+    "prior_credit": "Sagar Mandal and Mohan posed the question in their remark and gave five odd lengths for the first sum.",
+    "revision": "89a9f37bc5e45d1d76d87d7346914e44ba80e0d5",
+    "sha256": "0e6c8e6455674b2a89d257069dd6d207dc431aefc35b55ec161bfe9a526ec7b0"
+  },
+  "source_digest": "0e6c8e6455674b2a89d257069dd6d207dc431aefc35b55ec161bfe9a526ec7b0",
+  "sources": {
+    "README.md": {
+      "sha256": "0e6c8e6455674b2a89d257069dd6d207dc431aefc35b55ec161bfe9a526ec7b0"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  Set.Infinite {n : ℕ | 1 < n ∧ Odd n ∧\n    n ∣ Finset.sum (Finset.Icc 1 n) (fun i => Nat.fib (3 * i) ^ 3)}\n",
+    "state": "preparing",
+    "target_digest": "22ea5ca432193c4044f0b42527a7f4f18f3df3a29a298dd41ffcf327da3e81f4"
+  },
+  "target_id": "proposition"
+}
