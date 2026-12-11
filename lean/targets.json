@@ -24,6 +24,30 @@
           "value": "本题追问这列立方数的前缀算术平均值能否在任意大的奇数长度上为整数。论文证明满足条件的偶数长度有无穷多个，并列出了若干奇数长度的实例。"
         }
       },
+      "review": {
+        "boundary_cases": "The strict inequality discards zero and the trivial length one. The first eligible odd length is three, and the summation always includes its final index.",
+        "correspondence": {
+          "conclusion": "The set of odd lengths greater than one that divide the corresponding sum is infinite. The positive length is the divisor and the cube sum is the dividend.",
+          "correspondence": "The natural Fibonacci function supplies the paper sequence, the interval provides both inclusive endpoints, and the infinite-set predicate expresses the question in the affirmative direction.",
+          "definitions": "Page one fixes the Fibonacci initial values and recurrence. The first sum on page four enumerates the cubes at indices that are three times each index from one to the length.",
+          "hypotheses": "The length ranges over natural numbers strictly greater than one and of odd parity. The initial recurrence applies at every nonnegative index.",
+          "reviewer": "site-review-I7tytTtmlbJKNLLoOfgb1RPBwtlRzytupQ6uCaDw7ms",
+          "scope": "The first sum is one of the individual questions in the remark. The second and third sums have their own residue classes and recorded odd examples.",
+          "source_statement": "Page four of the first version pairs Theorem One dot Twelve, item one, with the first individual sum in Remark One dot Thirteen and asks about infinitely many odd positive lengths greater than one."
+        },
+        "dependencies": "The target imports Mathlib for the Fibonacci function, parity, the finite interval and sum, divisibility, and infinitude of a set.",
+        "domains": "The length and both kinds of indices are natural numbers. Each Fibonacci term and its cube are natural numbers, and the sum uses natural divisibility.",
+        "evidence": {
+          "audit_sha256": "69283b610e519515e36da3c2eb0ddc9c0283ff77c35c71a2f881f13b45a1d1b2",
+          "owner_pull_request": 1,
+          "proposal_sha256": "8ef392742a040a52c05192f9321eb940746758b3a7eaeb94590c5292069b90ed"
+        },
+        "nonvacuity": "The paper lists the length thirty-nine among five odd witnesses for the first divisibility predicate. The infinite-set assertion asks for an unbounded supply of such lengths.",
+        "preparer": "site-publication-89a9f37bc5e45d1d76d87d7346914e44ba80e0d5",
+        "reviewer": "site-review-I7tytTtmlbJKNLLoOfgb1RPBwtlRzytupQ6uCaDw7ms",
+        "source_sha256": "0e6c8e6455674b2a89d257069dd6d207dc431aefc35b55ec161bfe9a526ec7b0",
+        "target_digest": "22ea5ca432193c4044f0b42527a7f4f18f3df3a29a298dd41ffcf327da3e81f4"
+      },
       "source": {
         "authors": [
           "Sagar Mandal",
@@ -35,7 +59,7 @@
         "revision": "89a9f37bc5e45d1d76d87d7346914e44ba80e0d5",
         "sha256": "0e6c8e6455674b2a89d257069dd6d207dc431aefc35b55ec161bfe9a526ec7b0"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "22ea5ca432193c4044f0b42527a7f4f18f3df3a29a298dd41ffcf327da3e81f4"
     }
   }
